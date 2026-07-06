@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clotho Index — Fashion Product Passports for Artisan Brands</title>
+<meta name="description" content="Clotho Index scores artisan and craft-led fashion brands on materials, techniques, production, circularity and social impact — verified product passports for slow fashion.">
+<meta name="theme-color" content="#F7F3EC">
+<meta property="og:title" content="Clotho Index — Fashion Product Passports">
+<meta property="og:description" content="Sustainability scores and product passports for artisan fashion brands from India and beyond.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧵</text></svg>">
+<script type="module" src="/src/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to content</a>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="navigate('home')">
+      CLOTHO<span>/</span>INDEX
+    </a>
+    <div class="nav-links" id="public-nav">
+      <button class="nav-link" onclick="navigate('directory')">Browse Brands</button>
+      <button class="nav-link" onclick="navigate('forecast')">Forecast</button>
+      <button class="nav-link" onclick="navigate('about')">How It Works</button>
+    </div>
+    <button class="nav-mobile-toggle" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileNav(this)">☰</button>
+    <div class="nav-actions" id="nav-actions">
+      <button class="btn btn-ghost btn-sm" onclick="showLoginModal('brand')">Brand Login</button>
+      <button class="btn btn-primary btn-sm" onclick="showLoginModal('admin')">Admin</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     PAGES CONTAINER
+     ============================================================ -->
+<main id="app">
+
+  <!-- ===== PAGE: HOME ===== -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero — Apple-style editorial -->
+    <section class="hero-xl">
+      <p class="hero-eyebrow">The Artisan Fashion Transparency Platform</p>
+      <h1 class="hero-headline">Know what's in<br>every garment.</h1>
+      <p class="hero-lede">Verified product passports for artisan and craft-led fashion — materials, techniques, production, circularity and social impact.</p>
+      <div class="hero-search hero-search-xl">
+        <input type="text" id="hero-search-input" placeholder="Search a brand — Anokhi, Tula, Ka-Sha…" aria-label="Search brands" oninput="filterBrandsLive(this.value)">
+        <button onclick="doHeroSearch()" aria-label="Search">Search</button>
+      </div>
+      <div class="hero-ticks" aria-hidden="true">
+        <span>Artisan-first scoring</span><span class="dot">·</span>
+        <span>Expert verified</span><span class="dot">·</span>
+        <span>Free to browse</span>
+      </div>
+      <div class="hero-plate">
+        <img fetchpriority="high" src="https://www.hindostanarchive.com/cdn/shop/files/HA14SS25-FRONT.jpg?v=1755419341"
+          alt="Handloom garment by Hindostan Archive"
+          onerror="this.parentElement.style.display='none'">
+        <div class="hero-plate-caption">Hindostan Archive — Artisan Heritage</div>
+      </div>
+    </section>
+
+    <!-- Category Pills -->
+    <section style="padding:48px 0 0; background:var(--surface); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="label mb-16">Browse by Category</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; padding-bottom:24px;" id="category-pills"></div>
+      </div>
+    </section>
+
+
+    <!-- Featured Brands -->
+    <section style="padding:64px 0;">
+      <div class="container">
+        <div class="flex-between mb-32">
+          <div>
+            <div class="label mb-4">Featured This Season</div>
+            <h2>Top-rated brands</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('directory')">View All Brands →</button>
+        </div>
+        <div class="grid-3" id="featured-brands-grid"></div>
+      </div>
+    </section>
+
+    <!-- Youth Trend Report teaser -->
+    <section class="yt-teaser">
+      <div class="container yt-teaser-inner">
+        <div>
+          <p class="yt-teaser-eyebrow">New in Forecast · VisioNxt × NIFT</p>
+          <h2 class="yt-teaser-title">Envisioning Young India 25/26</h2>
+          <p class="yt-teaser-sub">Eight youth trend stories — from Soft Refuge to Desi Y2K — mapped to Clotho Index brands, with palettes and DeepVision signals.</p>
+        </div>
+        <div class="yt-teaser-side">
+          <div class="yt-teaser-swatches" aria-hidden="true">
+            <span style="background:#74AA5E"></span><span style="background:#EA5736"></span><span style="background:#E9C424"></span><span style="background:#33617E"></span><span style="background:#CB7999"></span><span style="background:#FFD2CE"></span>
+          </div>
+          <button class="btn yt-teaser-btn" onclick="goYouthForecast()">Explore the stories →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works strip — editorial cream -->
+    <section style="background:var(--bg); border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; min-height:520px; max-width:100%;">
+        <!-- Left: Image plate -->
+        <div style="position:relative; overflow:hidden; background:#e8dfd2;">
+          <img loading="lazy" decoding="async" src="https://clothostudio.com/cdn/shop/files/banner_1_IMG_2665.jpg?v=1778451443"
+            alt="Clotho Studio artisan craft"
+            style="width:100%;height:100%;object-fit:cover;display:block;"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;bottom:24px;left:24px;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.8);background:rgba(26,18,8,0.32);padding:6px 12px;backdrop-filter:blur(4px);">Clotho Studio — Curated Artisan Brands</div>
+        </div>
+        <!-- Right: Passport dimension cards -->
+        <div style="padding:64px 56px; display:flex; flex-direction:column; justify-content:center;">
+          <div class="label mb-12">The Passport System</div>
+          <h2 style="margin-bottom:40px; font-size:clamp(1.6rem,2.6vw,2.2rem);">Five dimensions<br>of transparency</h2>
+          <div style="display:flex; flex-direction:column; gap:0;" id="passport-dims"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA for Brands — editorial split -->
+    <section style="background:#fff; border-top:1px solid var(--border); overflow:hidden;">
+      <div style="display:grid;grid-template-columns:45fr 55fr;min-height:420px;">
+        <!-- Left: image trio -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;background:var(--bg);">
+          <img loading="lazy" decoding="async" src="https://clothostudio.com/cdn/shop/collections/Handwoven.png?v=1725844116" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" alt="Handwoven textiles">
+          <img loading="lazy" decoding="async" src="https://clothostudio.com/cdn/shop/files/01_b7e684fb-5133-48d1-a89b-69c766c8e4af.jpg?v=1778457277" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" alt="Garuda artisan">
+          <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0277/4165/1005/products/DL22-JS-001R_1.jpg?v=1750659653" style="width:100%;height:100%;object-fit:cover;grid-column:span 2;" onerror="this.style.display='none'" alt="Doodlage upcycled fashion">
+        </div>
+        <!-- Right: CTA text -->
+        <div style="display:flex;flex-direction:column;justify-content:center;padding:64px 56px 64px 52px;">
+          <div class="label mb-12">For Brands</div>
+          <h2 style="margin-bottom:18px;font-size:clamp(1.6rem,2.8vw,2.4rem);">List your product<br>passport for free</h2>
+          <p style="margin-bottom:36px;font-size:1rem;max-width:380px;">Join 240+ fashion brands already building trust with conscious consumers through verified transparency data.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-primary btn-lg" onclick="showLoginModal('brand')">Create Brand Account →</button>
+            <button class="btn btn-ghost btn-lg" onclick="navigate('about')">How It Works</button>
+          </div>
+          <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border);display:flex;gap:32px;">
+            <div><div style="font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;color:var(--accent);">240+</div><div style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);">Brands listed</div></div>
+            <div><div style="font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;color:var(--accent);">18K+</div><div style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);">Passport views</div></div>
+            <div><div style="font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;color:var(--accent);">Free</div><div style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);">Always</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-home -->
+
+
+  <!-- ===== PAGE: DIRECTORY ===== -->
+  <div id="page-directory" class="page">
+    <!-- Directory editorial banner -->
+    <div style="height:200px;overflow:hidden;position:relative;background:#ece6dd;border-bottom:1px solid var(--border);">
+      <img loading="lazy" decoding="async" src="https://www.hindostanarchive.com/cdn/shop/files/HA14SS25-FRONT.jpg?v=1755419341"
+        style="width:100%;height:100%;object-fit:cover;"
+        onerror="this.style.display='none'" alt="Hindostan Archive artisan textiles">
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(26,18,8,0.52) 0%,rgba(26,18,8,0.1) 60%);"></div>
+      <div class="container" style="position:relative;height:100%;display:flex;align-items:flex-end;padding-bottom:28px;">
+        <div>
+          <div style="font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:8px;">Clotho Index</div>
+          <h2 style="color:#fff;font-size:clamp(1.6rem,3vw,2.4rem);margin:0;">The Brand Directory</h2>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--surface); border-bottom:1px solid var(--border); padding:28px 0 24px;">
+      <div class="container">
+        <div class="flex-between" style="flex-wrap:wrap; gap:16px;">
+          <h2 style="display:none;">Browse All Brands</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input type="text" class="input" id="dir-search" placeholder="Search brands…" style="width:220px;" oninput="renderDirectory()">
+            <select class="select" id="dir-category" style="width:160px;" onchange="renderDirectory()">
+              <option value="">All Categories</option>
+            </select>
+            <select class="select" id="dir-sort" style="width:160px;" onchange="renderDirectory()">
+              <option value="score-desc">Highest Score</option>
+              <option value="score-asc">Lowest Score</option>
+              <option value="az">A → Z</option>
+              <option value="za">Z → A</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div style="background:var(--surface); padding:0 0 0; border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div style="display:flex; gap:0; overflow-x:auto;" id="score-filter-tabs">
+          <button class="tab-btn active" onclick="setScoreFilter('all',this)">All</button>
+          <button class="tab-btn" onclick="setScoreFilter('excellent',this)">Excellent (80+)</button>
+          <button class="tab-btn" onclick="setScoreFilter('good',this)">Good (60–79)</button>
+          <button class="tab-btn" onclick="setScoreFilter('fair',this)">Fair (40–59)</button>
+          <button class="tab-btn" onclick="setScoreFilter('poor',this)">Poor (&lt;40)</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:40px 0;">
+      <div class="container">
+        <div class="label mb-16" id="dir-count-label">Showing all brands</div>
+        <div class="grid-3" id="directory-grid"></div>
+        <div id="dir-empty" class="hidden text-center" style="padding:60px 0;">
+          <div style="font-size:3rem; margin-bottom:16px;">🔍</div>
+          <h3>No brands found</h3>
+          <p>Try adjusting your search or filters.</p>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-directory -->
+
+
+  <!-- ===== PAGE: BRAND PROFILE ===== -->
+  <div id="page-brand" class="page">
+    <div id="brand-profile-content"></div>
+  </div>
+
+
+  <!-- ===== PAGE: ABOUT ===== -->
+  <div id="page-about" class="page">
+    <!-- About hero — editorial split -->
+    <div style="background:#fff; border-bottom:1px solid var(--border); overflow:hidden;">
+      <div style="display:grid; grid-template-columns:55fr 45fr; min-height:460px;">
+        <!-- Left: text -->
+        <div style="display:flex;flex-direction:column;justify-content:center;padding:80px 56px 80px 6vw;">
+          <div class="label mb-16">Clotho Index</div>
+          <h1 style="font-size:clamp(2.4rem,4.5vw,3.8rem);margin-bottom:24px;">Transparency built<br>into every thread.</h1>
+          <p style="font-size:1rem;line-height:1.7;max-width:440px;">Clotho Index is a fashion-focused product passport platform. We work with brands to surface verified data on what garments are made of, where they come from, and what happens when they're done.</p>
+        </div>
+        <!-- Right: image -->
+        <div style="position:relative;overflow:hidden;background:#ece6dd;">
+          <img loading="lazy" decoding="async" src="https://cdn.shopify.com/s/files/1/0686/5207/3109/files/sec1-1.jpg?v=1771680856"
+            alt="The Disobedience craft footwear"
+            style="width:100%;height:100%;object-fit:cover;display:block;"
+            onerror="this.style.display='none'">
+          <div style="position:absolute;bottom:20px;left:20px;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.8);background:rgba(26,18,8,0.32);padding:6px 12px;backdrop-filter:blur(4px);">The Disobedience — Artisan Footwear</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:80px 0;">
+      <div class="container-sm">
+        <div class="label mb-24">How Scoring Works</div>
+        <div style="display:flex; flex-direction:column; gap:24px;" id="about-scoring-breakdown"></div>
+
+        <div class="divider mt-32 mb-32"></div>
+
+        <div class="label mb-24">The Process</div>
+        <div style="display:flex; flex-direction:column; gap:0;" id="about-process-steps"></div>
+
+        <div class="divider mt-32 mb-32"></div>
+
+        <div style="background:var(--accent); border-radius:var(--radius-lg); padding:52px 48px; text-align:center; position:relative; overflow:hidden;">
+          <div style="position:absolute;inset:0;opacity:0.06;">
+            <img loading="lazy" decoding="async" src="https://clothostudio.com/cdn/shop/files/banner_1_IMG_2665.jpg?v=1778451443" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" alt="">
+          </div>
+          <div style="position:relative;z-index:1;">
+            <h2 style="color:#fff; margin-bottom:16px;">Ready to get your brand rated?</h2>
+            <p style="color:rgba(255,255,255,0.78); margin-bottom:32px;">It's free, and takes about 20 minutes to complete your first passport.</p>
+            <button class="btn btn-lg" style="background:#fff;color:var(--accent);border:none;font-weight:700;" onclick="showLoginModal('brand')">Register Your Brand →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-about -->
+
+  <!-- ===== PAGE: FORECAST ===== -->
+  <div id="page-forecast" class="page">
+    <div id="forecast-content"></div>
+  </div><!-- /page-forecast -->
+
+  <!-- ===== PAGE: BRAND DASHBOARD ===== -->
+  <div id="page-brand-dashboard" class="page">
+    <div class="dashboard-layout">
+      <aside class="sidebar" id="brand-sidebar"></aside>
+      <main class="dashboard-main" id="brand-main"></main>
+    </div>
+  </div>
+
+
+  <!-- ===== PAGE: ADMIN DASHBOARD ===== -->
+  <div id="page-admin-dashboard" class="page">
+    <div class="dashboard-layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="dashboard-main" id="admin-main"></main>
+    </div>
+  </div>
+
+
+</main><!-- /app -->
+
+
+<!-- ============================================================
+     MODAL: LOGIN
+     ============================================================ -->
+<div id="login-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="login-modal-title">Login</h3>
+      <button class="modal-close" onclick="closeLoginModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" class="input" id="login-email" placeholder="you@brand.com">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" class="input" id="login-pass" placeholder="••••••••">
+          <span class="field-hint">Demo: use any email + password "demo123"</span>
+        </div>
+        <button class="btn btn-primary w-full" style="justify-content:center;" onclick="doLogin()">Sign In →</button>
+        <div class="divider" style="margin:8px 0;"></div>
+        <p class="text-center fs-sm color-mid">Don't have an account? <a href="#" onclick="showRegisterPanel()" style="color:var(--navy); font-weight:700;">Register your brand</a></p>
+      </div>
+      <div id="register-panel" class="hidden mt-16">
+        <div class="divider"></div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <h4>Create Brand Account</h4>
+          <div class="field">
+            <label>Brand Name</label>
+            <input type="text" class="input" id="reg-brand" placeholder="e.g. Arket">
+          </div>
+          <div class="field">
+            <label>Your Email</label>
+            <input type="email" class="input" id="reg-email" placeholder="ceo@brand.com">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" class="input" id="reg-pass" placeholder="Choose a strong password">
+          </div>
+          <button class="btn btn-success w-full" style="justify-content:center;" onclick="doRegister()">Create Account →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+</body>
+</html>
